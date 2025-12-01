@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 export default function OtpPreview() {
   const [previewData, setPreviewData] = useState(null);
   const [otp, setOtp] = useState('');
+  const [secondsLeft, setSecondsLeft] = useState(4.48);
+  const [isTimedOut, setIsTimedOut] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -31,6 +33,24 @@ export default function OtpPreview() {
       console.error(e);
     }
   }, []);
+
+  useEffect(() => {
+    // start countdown
+    let start = Date.now();
+    let initial = 4.48;
+    setSecondsLeft(initial);
+    setIsTimedOut(false);
+    const id = setInterval(() => {
+      const elapsed = (Date.now() - start) / 1000;
+      const remaining = Math.max(0, initial - elapsed);
+      setSecondsLeft(remaining);
+      if (remaining <= 0) {
+        setIsTimedOut(true);
+        clearInterval(id);
+      }
+    }, 100);
+    return () => clearInterval(id);
+  }, [previewData]);
 
   if (!previewData) {
     return (
