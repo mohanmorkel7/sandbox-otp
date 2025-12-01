@@ -77,19 +77,25 @@ export default function OtpPreview() {
           </div>
 
           <div className="p-8">
-            <div className="w-full max-w-md mx-auto text-sm text-gray-600 mb-6">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-3 items-center">
-                <div className="text-left font-medium text-gray-800">{previewData.cardNumber || '•••• •••• •••• 1232'}</div>
-                <div className="text-right text-xs text-gray-500">Card Number</div>
+            <div className="text-center text-sm text-gray-600 mb-6 space-y-2">
+              <div className="flex justify-center gap-3 items-center">
+                <span className="text-xs text-gray-500">Card Number:</span>
+                <span className="font-medium text-gray-800">{previewData.cardNumber || '6245 2345 1234 7897'}</span>
+              </div>
 
-                <div className="text-left font-medium text-gray-800">{previewData.mobile || '1234567890'}</div>
-                <div className="text-right text-xs text-gray-500">Mobile Number</div>
+              <div className="flex justify-center gap-3 items-center">
+                <span className="text-xs text-gray-500">Mobile Number:</span>
+                <span className="font-medium text-gray-800">{previewData.mobile || '1234567890'}</span>
+              </div>
 
-                <div className="text-left font-medium text-gray-800">{previewData.merchantName || 'Mylapay'}</div>
-                <div className="text-right text-xs text-gray-500">Merchant Name</div>
+              <div className="flex justify-center gap-3 items-center">
+                <span className="text-xs text-gray-500">merchant Name:</span>
+                <span className="font-medium text-gray-800">{previewData.merchantName || 'MylapayTechnologies'}</span>
+              </div>
 
-                <div className="text-left font-medium text-gray-800">INR {previewData.amount || '100.00'}</div>
-                <div className="text-right text-xs text-gray-500">Amount</div>
+              <div className="flex justify-center gap-3 items-center">
+                <span className="text-xs text-gray-500">Amount:</span>
+                <span className="font-medium text-gray-800">INR {previewData.amount || '100.00'}</span>
               </div>
             </div>
 
