@@ -77,25 +77,19 @@ export default function OtpPreview() {
           </div>
 
           <div className="p-8">
-            <div className="text-center text-sm text-gray-600 mb-6">
-              <div className="mb-3">
-                <div className="text-xs text-gray-500">Card Number</div>
-                <div className="font-medium text-gray-800 text-lg">{previewData.cardNumber || '•••• •••• •••• 1232'}</div>
-              </div>
+            <div className="w-full max-w-md mx-auto text-sm text-gray-600 mb-6">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3 items-center">
+                <div className="text-left font-medium text-gray-800">{previewData.cardNumber || '•••• •••• •••• 1232'}</div>
+                <div className="text-right text-xs text-gray-500">Card Number</div>
 
-              <div className="mb-3">
-                <div className="text-xs text-gray-500">Mobile Number</div>
-                <div className="font-medium text-gray-800">{previewData.mobile || '1234567890'}</div>
-              </div>
+                <div className="text-left font-medium text-gray-800">{previewData.mobile || '1234567890'}</div>
+                <div className="text-right text-xs text-gray-500">Mobile Number</div>
 
-              <div className="mb-3">
-                <div className="text-xs text-gray-500">Merchant Name</div>
-                <div className="font-medium text-gray-800">{previewData.merchantName || 'Mylapay'}</div>
-              </div>
+                <div className="text-left font-medium text-gray-800">{previewData.merchantName || 'Mylapay'}</div>
+                <div className="text-right text-xs text-gray-500">Merchant Name</div>
 
-              <div>
-                <div className="text-xs text-gray-500">Amount</div>
-                <div className="font-medium text-gray-800">INR {previewData.amount || '100.00'}</div>
+                <div className="text-left font-medium text-gray-800">INR {previewData.amount || '100.00'}</div>
+                <div className="text-right text-xs text-gray-500">Amount</div>
               </div>
             </div>
 
