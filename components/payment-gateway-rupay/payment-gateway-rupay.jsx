@@ -457,6 +457,29 @@ const PaymentPage = () => {
     };
 
     console.log(finaljson, "-------------jsonn-----------------");
+    // Open OTP preview in a new tab with key transaction details
+    try {
+      if (typeof window !== 'undefined') {
+        const previewData = {
+          cardNumber: selectedSandboxTestCodes.cardHolderInfo.acctNumber || '',
+          merchantName:
+            selectedSandboxTestCodes.merchantInfo?.merName ||
+            selectedSandboxTestCodes.merchantInfo?.merName ||
+            process.env.NEXT_PUBLIC_MER_NAME || 'Mylapay',
+          amount:
+            selectedSandboxTestCodes.transactionInfo?.transactionAmount || '',
+        };
+        try {
+          sessionStorage.setItem('otp_preview', JSON.stringify(previewData));
+          window.open('/otp-preview', '_blank');
+        } catch (e) {
+          console.error('Could not open OTP preview', e);
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
+
     const response = await axios
       .post(url, { finaljson, tokendata }, { headers })
       .then((result) => {
