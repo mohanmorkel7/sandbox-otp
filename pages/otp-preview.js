@@ -77,11 +77,26 @@ export default function OtpPreview() {
           </div>
 
           <div className="p-8">
-            <div className="text-center text-sm text-gray-600 mb-4">
-              <div>Card Number: <span className="font-medium text-gray-800">{previewData.cardNumber || '6245 2345 1234 7897'}</span></div>
-              <div>Mobile Number: <span className="font-medium text-gray-800">{previewData.mobile || '1234567890'}</span></div>
-              <div>merchant Name: <span className="font-medium text-gray-800">{previewData.merchantName || 'MylapayTechnologies'}</span></div>
-              <div>Amount: <span className="font-medium text-gray-800">INR {previewData.amount || '100.00'}</span></div>
+            <div className="text-center text-sm text-gray-600 mb-6">
+              <div className="mb-3">
+                <div className="text-xs text-gray-500">Card Number</div>
+                <div className="font-medium text-gray-800 text-lg">{previewData.cardNumber || '•••• •••• •••• 1232'}</div>
+              </div>
+
+              <div className="mb-3">
+                <div className="text-xs text-gray-500">Mobile Number</div>
+                <div className="font-medium text-gray-800">{previewData.mobile || '1234567890'}</div>
+              </div>
+
+              <div className="mb-3">
+                <div className="text-xs text-gray-500">Merchant Name</div>
+                <div className="font-medium text-gray-800">{previewData.merchantName || 'Mylapay'}</div>
+              </div>
+
+              <div>
+                <div className="text-xs text-gray-500">Amount</div>
+                <div className="font-medium text-gray-800">INR {previewData.amount || '100.00'}</div>
+              </div>
             </div>
 
             <h2 className="text-center text-lg font-semibold text-gray-800 mb-2">OTP Authentication</h2>
