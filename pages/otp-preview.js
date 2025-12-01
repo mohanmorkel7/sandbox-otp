@@ -71,7 +71,7 @@ export default function OtpPreview() {
           {/* Bank header area */}
           <div className="bg-[#f7f7f7] border-b p-4 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <img src="https://cdn.builder.io/api/v1/image/assets%2F09693ecf7e4d4b14a48ea871143b93d3%2F78a449e6d1a0462ca3b550bd8bc404e2?format=webp&width=300" alt="bank" className="h-8 object-contain" />
+              <img src="https://cdn.builder.io/api/v1/image/assets%2F09693ecf7e4d4b14a48ea871143b93d3%2F21736cd8af30470c82052457a16e4dbe?format=webp&width=300" alt="ICICI Bank" className="h-8 object-contain" />
             </div>
             <div className="text-xs text-gray-500">Fri, Nov 22 2025 08.45 PM</div>
           </div>
