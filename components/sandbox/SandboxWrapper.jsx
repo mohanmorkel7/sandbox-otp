@@ -291,7 +291,7 @@ function SandboxWrapper() {
                 </div>
 
                 <Link href="/" className="-m-1.5 p-1.5">
-                  <Image className="h-8 w-auto" src={mylapaylogo} alt="" />
+                  <img className="h-8 w-auto" src={mylapaylogo.src} alt="" />
                 </Link>
               </div>
               <ul
