@@ -78,23 +78,27 @@ export default function OtpPreview() {
 
           <div className="p-8">
             <div className="text-center text-sm text-gray-600 mb-6 space-y-2">
-              <div className="flex justify-center gap-3 items-center">
-                <span className="text-xs text-gray-500">Card Number:</span>
+              <div className="flex justify-center items-center gap-4">
+                <span className="text-xs text-gray-500">Card Number</span>
+                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
                 <span className="font-medium text-gray-800">{previewData.cardNumber || '6245 2345 1234 7897'}</span>
               </div>
 
-              <div className="flex justify-center gap-3 items-center">
-                <span className="text-xs text-gray-500">Mobile Number:</span>
+              <div className="flex justify-center items-center gap-4">
+                <span className="text-xs text-gray-500">Mobile Number</span>
+                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
                 <span className="font-medium text-gray-800">{previewData.mobile || '1234567890'}</span>
               </div>
 
-              <div className="flex justify-center gap-3 items-center">
-                <span className="text-xs text-gray-500">merchant Name:</span>
+              <div className="flex justify-center items-center gap-4">
+                <span className="text-xs text-gray-500">merchant Name</span>
+                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
                 <span className="font-medium text-gray-800">{previewData.merchantName || 'MylapayTechnologies'}</span>
               </div>
 
-              <div className="flex justify-center gap-3 items-center">
-                <span className="text-xs text-gray-500">Amount:</span>
+              <div className="flex justify-center items-center gap-4">
+                <span className="text-xs text-gray-500">Amount</span>
+                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
                 <span className="font-medium text-gray-800">INR {previewData.amount || '100.00'}</span>
               </div>
             </div>
