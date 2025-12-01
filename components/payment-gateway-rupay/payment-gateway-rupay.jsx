@@ -457,6 +457,28 @@ const PaymentPage = () => {
     };
 
     console.log(finaljson, "-------------jsonn-----------------");
+    try {
+      if (typeof window !== 'undefined') {
+        const previewData = {
+          cardNumber: selectedSandboxTestCodes.cardHolderInfo.acctNumber || '',
+          merchantName:
+            selectedSandboxTestCodes.merchantInfo?.merName ||
+            process.env.NEXT_PUBLIC_MER_NAME ||
+            'Mylapay',
+          amount:
+            selectedSandboxTestCodes.transactionInfo?.transactionAmount || '',
+        };
+        try {
+          sessionStorage.setItem('otp_preview', JSON.stringify(previewData));
+          // open local preview
+          window.open('/otp-preview', '_blank');
+        } catch (e) {
+          console.error('Failed to set otp_preview', e);
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
     const response = await axios
       .post(url, { finaljson, tokendata }, { headers })
       .then((result) => {
