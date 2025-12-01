@@ -35,20 +35,20 @@ export default function OtpPreview() {
   }, []);
 
   useEffect(() => {
-    // start countdown
-    let start = Date.now();
-    let initial = 4.48;
+    // start countdown when previewData is available
+    const initial = 300; // seconds (5 minutes)
     setSecondsLeft(initial);
     setIsTimedOut(false);
     const id = setInterval(() => {
-      const elapsed = (Date.now() - start) / 1000;
-      const remaining = Math.max(0, initial - elapsed);
-      setSecondsLeft(remaining);
-      if (remaining <= 0) {
-        setIsTimedOut(true);
-        clearInterval(id);
-      }
-    }, 100);
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(id);
+          setIsTimedOut(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
     return () => clearInterval(id);
   }, [previewData]);
 
