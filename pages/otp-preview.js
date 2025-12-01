@@ -77,29 +77,23 @@ export default function OtpPreview() {
           </div>
 
           <div className="p-8">
-            <div className="text-center text-sm text-gray-600 mb-6 space-y-2">
-              <div className="flex justify-center items-center gap-4">
-                <span className="text-xs text-gray-500">Card Number</span>
-                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
-                <span className="font-medium text-gray-800">{previewData.cardNumber || '6245 2345 1234 7897'}</span>
-              </div>
+            <div className="max-w-md mx-auto text-sm text-gray-600 mb-6">
+              <div className="grid grid-cols-3 gap-x-6 items-center justify-center">
+                <div className="text-right text-xs text-gray-500">Card Number</div>
+                <div className="text-center text-xs text-gray-500">:</div>
+                <div className="text-left font-medium text-gray-800">{previewData.cardNumber || '6245 2345 1234 7897'}</div>
 
-              <div className="flex justify-center items-center gap-4">
-                <span className="text-xs text-gray-500">Mobile Number</span>
-                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
-                <span className="font-medium text-gray-800">{previewData.mobile || '1234567890'}</span>
-              </div>
+                <div className="text-right text-xs text-gray-500">Mobile Number</div>
+                <div className="text-center text-xs text-gray-500">:</div>
+                <div className="text-left font-medium text-gray-800">{previewData.mobile || '1234567890'}</div>
 
-              <div className="flex justify-center items-center gap-4">
-                <span className="text-xs text-gray-500">merchant Name</span>
-                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
-                <span className="font-medium text-gray-800">{previewData.merchantName || 'MylapayTechnologies'}</span>
-              </div>
+                <div className="text-right text-xs text-gray-500">merchant Name</div>
+                <div className="text-center text-xs text-gray-500">:</div>
+                <div className="text-left font-medium text-gray-800">{previewData.merchantName || 'MylapayTechnologies'}</div>
 
-              <div className="flex justify-center items-center gap-4">
-                <span className="text-xs text-gray-500">Amount</span>
-                <span className="inline-block h-4 w-px bg-gray-300" aria-hidden></span>
-                <span className="font-medium text-gray-800">INR {previewData.amount || '100.00'}</span>
+                <div className="text-right text-xs text-gray-500">Amount</div>
+                <div className="text-center text-xs text-gray-500">:</div>
+                <div className="text-left font-medium text-gray-800">INR {previewData.amount || '100.00'}</div>
               </div>
             </div>
 
