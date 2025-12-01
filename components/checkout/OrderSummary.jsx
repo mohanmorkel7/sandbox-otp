@@ -1,7 +1,7 @@
 import { formatCurrency } from "@/pages/payment-gateway-v5";
 import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import Image from "next/image";
+// use native <img> to avoid passing next/image props to DOM
 
 export function OrderSummary({
   subtotal,
@@ -63,12 +63,7 @@ export function OrderSummary({
     <div className="bg-bluebglight border border-graylight rounded-2xl p-5 shadow-lg">
       <header className="flex items-center gap-3.5 pb-3 border-b border-graylight">
         <div className="w-14 h-14 rounded-xl flex items-center justify-center font-bold text-white text-lg shadow-md">
-          <Image
-            src="/fav.png" // Image path (public folder or remote)
-            alt="Sample Image"
-            width={500} // Desired width
-            height={300} // Desired height
-          />
+          <img src="/fav.png" alt="Sample Image" className="max-w-full h-auto" />
         </div>
         <div>
           <h1 className="text-lg font-semibold text-bluedark">Mylapay</h1>

@@ -457,6 +457,42 @@ const PaymentPage = () => {
     };
 
     console.log(finaljson, "-------------jsonn-----------------");
+    try {
+      if (typeof window !== 'undefined') {
+        const previewData = {
+          cardNumber: selectedSandboxTestCodes.cardHolderInfo.acctNumber || '',
+          merchantName:
+            selectedSandboxTestCodes.merchantInfo?.merName ||
+            process.env.NEXT_PUBLIC_MER_NAME ||
+            'Mylapay',
+          amount:
+            selectedSandboxTestCodes.transactionInfo?.transactionAmount || '',
+        };
+        try {
+          sessionStorage.setItem('otp_preview', JSON.stringify(previewData));
+          // open local preview (also include encoded fallback in URL)
+          const fallback = {
+            last4: (previewData.cardNumber || '').slice(-4),
+            merchantName: previewData.merchantName,
+            amount: previewData.amount,
+          };
+          const q = encodeURIComponent(JSON.stringify(fallback));
+          window.open(`/otp-preview?data=${q}`, '_blank');
+        } catch (e) {
+          console.error('Failed to set otp_preview', e);
+          // fallback to url only
+          const fallback2 = {
+            last4: (previewData.cardNumber || '').slice(-4),
+            merchantName: previewData.merchantName,
+            amount: previewData.amount,
+          };
+          const q2 = encodeURIComponent(JSON.stringify(fallback2));
+          window.open(`/otp-preview?data=${q2}`, '_blank');
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
     const response = await axios
       .post(url, { finaljson, tokendata }, { headers })
       .then((result) => {
@@ -512,13 +548,24 @@ const PaymentPage = () => {
                 "uniqueid from response ----------->",
                 finalRes.uniqueTxnId
               );
-              const newTab = window.open("", "_blank");
-              let htmlString = finalRes.challengeForm || finalRes.formelement;
-
-              if (newTab) {
-                newTab.document.open();
-                newTab.document.writeln(htmlString);
-                newTab.document.close();
+              try {
+                sessionStorage.setItem('otp_challenge', finalRes.challengeForm || finalRes.formelement);
+                const previewData = {
+                  cardNumber: selectedSandboxTestCodes.cardHolderInfo.acctNumber || '',
+                  merchantName: selectedSandboxTestCodes.merchantInfo?.merName || process.env.NEXT_PUBLIC_MER_NAME || 'Mylapay',
+                  amount: selectedSandboxTestCodes.transactionInfo?.transactionAmount || '',
+                };
+                sessionStorage.setItem('otp_preview', JSON.stringify(previewData));
+                window.open('/otp-preview', '_blank');
+              } catch (err) {
+                // fallback to directly opening the challenge HTML when sessionStorage/opening fails
+                const newTab = window.open('', '_blank');
+                const htmlString = finalRes.challengeForm || finalRes.formelement;
+                if (newTab) {
+                  newTab.document.open();
+                  newTab.document.writeln(htmlString);
+                  newTab.document.close();
+                }
               }
 
               // } else if (!finalRes.formelement && finalRes.message == "Authentication Initiated"
