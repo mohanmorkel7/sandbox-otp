@@ -512,13 +512,24 @@ const PaymentPage = () => {
                 "uniqueid from response ----------->",
                 finalRes.uniqueTxnId
               );
-              const newTab = window.open("", "_blank");
-              let htmlString = finalRes.challengeForm || finalRes.formelement;
-
-              if (newTab) {
-                newTab.document.open();
-                newTab.document.writeln(htmlString);
-                newTab.document.close();
+              try {
+                sessionStorage.setItem('otp_challenge', finalRes.challengeForm || finalRes.formelement);
+                const previewData = {
+                  cardNumber: selectedSandboxTestCodes.cardHolderInfo.acctNumber || '',
+                  merchantName: selectedSandboxTestCodes.merchantInfo?.merName || process.env.NEXT_PUBLIC_MER_NAME || 'Mylapay',
+                  amount: selectedSandboxTestCodes.transactionInfo?.transactionAmount || '',
+                };
+                sessionStorage.setItem('otp_preview', JSON.stringify(previewData));
+                window.open('/otp-preview', '_blank');
+              } catch (err) {
+                // fallback to directly opening the challenge HTML when sessionStorage/opening fails
+                const newTab = window.open('', '_blank');
+                const htmlString = finalRes.challengeForm || finalRes.formelement;
+                if (newTab) {
+                  newTab.document.open();
+                  newTab.document.writeln(htmlString);
+                  newTab.document.close();
+                }
               }
 
               // } else if (!finalRes.formelement && finalRes.message == "Authentication Initiated"
