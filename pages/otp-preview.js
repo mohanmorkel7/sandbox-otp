@@ -132,7 +132,12 @@ export default function OtpPreview() {
               />
 
               <div className="flex gap-4 justify-center mb-4">
-                <button onClick={handleConfirm} className="px-6 py-2 bg-[#22a6d1] text-white rounded font-semibold">CONFIRM</button>
+                <button
+                  onClick={handleConfirm}
+                  disabled={otp.length !== 6 || isTimedOut}
+                  className={`px-6 py-2 rounded font-semibold ${otp.length === 6 && !isTimedOut ? 'bg-[#22a6d1] text-white' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}`}>
+                  CONFIRM
+                </button>
                 <button onClick={handleCancel} className="px-6 py-2 bg-[#7a7a7a] text-white rounded font-semibold">CANCEL</button>
               </div>
 
@@ -141,7 +146,7 @@ export default function OtpPreview() {
                 <img src="https://cdn.builder.io/api/v1/image/assets%2F09693ecf7e4d4b14a48ea871143b93d3%2Fb80eea0f8132454ba7a1b8e7c1fcd4b5?format=webp&width=200" alt="Visa" className="h-6 object-contain" />
               </div>
 
-              <p className="text-center text-xs text-gray-500 mt-6">This page is automatically timeout after <span className="text-red-500 font-semibold">4.48</span> seconds</p>
+              <p className="text-center text-xs text-gray-500 mt-6">This page is automatically timeout after <span className="text-red-500 font-semibold">{secondsLeft > 0 ? secondsLeft.toFixed(2) : '0.00'}</span> seconds</p>
             </div>
           </div>
         </div>
