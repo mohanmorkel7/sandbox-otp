@@ -7,25 +7,8 @@ export default function OtpPreview() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      const challenge = sessionStorage.getItem('otp_challenge');
-      if (challenge) {
-        // render challenge HTML (this will redirect/replace the current document)
-        try {
-          sessionStorage.removeItem('otp_challenge');
-          // write HTML into current tab so form auto-submits / provider flow runs
-          document.open();
-          document.write(challenge);
-          document.close();
-          return;
-        } catch (err) {
-          console.error('Failed to write challenge HTML', err);
-        }
-      }
-
       const raw = sessionStorage.getItem('otp_preview');
-      if (raw) {
-        setPreviewData(JSON.parse(raw));
-      }
+      if (raw) setPreviewData(JSON.parse(raw));
     } catch (e) {
       console.error(e);
     }
