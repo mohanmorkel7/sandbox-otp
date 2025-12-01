@@ -1,0 +1,19 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /home/ubuntu/application-dev/bit-bucket/mylapay-sandbox/
+    overwrite: true
+file_exists_behavior: OVERWRITE    
+permissions:
+  - object: /home/ubuntu/application-dev/bit-bucket/mylapay-sandbox/
+    mode: 744
+    owner: ubuntu
+    type:
+      - directory    
+hooks:
+  ApplicationStart:
+    - location: deployment/prod/application_start.sh
+      runas: ubuntu
+      timeout: 300
+ 

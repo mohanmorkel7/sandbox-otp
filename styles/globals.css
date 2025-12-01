@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* styles/globals.css */
+/* @layer base {
+  input {
+    @apply appearance-none;
+  }
+} */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+}
+
+/* Add additional global styles if needed */
+
+@layer components {
+  .wrapper {
+    @apply max-w-6xl mx-auto container;
+  }
+}
+
+/* container  sm:px-8 md:px-6 xl:px-0  */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* JSON Editor Styles */
+.editor-container {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: "Fira Code", "Fira Mono", monospace;
+  font-size: 15px;
+}
+
+.line-numbers {
+  padding: 10px;
+  background: #f5f5f5;
+  border-right: 1px solid #ddd;
+  text-align: right;
+  user-select: none;
+  color: #888;
+}
+
+.code-editor {
+  width: 100%;
+  padding: 10px;
+}
+
+/* NEW CODE NUMBERS RELATED CODE */
+.editor {
+  counter-reset: line;
+  border: 1px solid #ced4da;
+}
+
+.editor #codeArea {
+  outline: none;
+  padding-left: 60px !important;
+}
+
+.editor pre {
+  padding-left: 60px !important;
+}
+
+.editor .editorLineNumber {
+  position: absolute;
+  left: 0px;
+  color: #002060;
+  text-align: right;
+  width: 40px;
+  font-weight: 100;
+}
+
+/* Product Management Checkboxes */
+.custom-checkbox {
+  width: 20px;
+  /* Adjust size as needed */
+  height: 20px;
+  /* Adjust size as needed */
+  background-color: #fff;
+  border: 2px solid #ccc;
+  border-radius: 3px;
+  display: inline-block;
+  position: relative;
+}
+
+.custom-checkbox::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  /* Adjust size as needed */
+  height: 10px;
+  /* Adjust size as needed */
+  background-color: #007bff;
+  /* Color when checked */
+  display: none;
+}
+
+input[type="checkbox"]:checked + .custom-checkbox::before {
+  display: block;
+}
+
+.editorLineNumber {
+  display: inline-block;
+  width: 2em;
+  user-select: none;
+  opacity: 0.5;
+}
+
+.json-key {
+  color: #c678dd;
+  /* Color for JSON keys */
+  pointer-events: none;
+  /* Prevent editing */
+  user-select: none;
+  /* Prevent selecting */
+}
+
+.json-separator {
+  color: #002060;
+  /* Color for JSON separators (colons) */
+}
+
+.json-value {
+  color: #98c379;
+  /* Color for JSON values */
+}
+
+.prod-dis-is-true {
+  display: block;
+}
+
+.prod-dis-is-false {
+  display: block;
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.text-align-justify {
+  text-align: justify;
+}
+
+.font-medium {
+  font-family: Inter, sans-serif;
+}
+.align-left-custom {
+  text-align: left;
+}
+.box {
+  width: 30%;
+  border-radius: 10px;
+}
+#description {
+  padding: 10px;
+}
+.myClass {
+  display: none;
+}
+
+/* input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin : 0
+} */
+
+.custome-style {
+  color: rgb(51, 65, 85);
+  font-size: 9.25rem;
+}
+
+.supportMenu {
+  position: absolute;
+  bottom: 25px;
+}
+
+.faqImg {
+  display: flex;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  width: 820px;
+  height: 520px;
+  padding: 10px;
+  margin: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Search Bar */
+
+.search-bar-container {
+  max-width: 500px;
+  margin: auto;
+}
+/* Search Bar */
+/* Popular Questions */
+.shortText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 2; /* Show only two lines */
+}
+
+.readMore {
+  white-space: nowrap;
+  color: #007bff;
+}
+/* Popular Questions */
+
+/* === Reset for all input elements across browsers === */
+
+/* Remove eye icon (Edge, IE) */
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* Remove autofill icon / eye icon (WebKit: Chrome, Safari, Edge Chromium) */
+
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-textfield-decoration-container {
+  display: none !important;
+
+  -webkit-appearance: none !important;
+}
+
+/* Remove inner border (Firefox) */
+
+input[type="password"]::-moz-focus-inner {
+  border: 0;
+}
+
+/* Remove default appearance on password fields */
+
+input[type="password"] {
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  -moz-appearance: none;
+}
