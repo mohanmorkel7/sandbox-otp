@@ -1,7 +1,7 @@
 import { formatCurrency } from "@/pages/payment-gateway-v5";
 import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import Image from "next/image";
+// use native <img> to avoid passing next/image props to DOM
 
 export function OrderSummary({
   subtotal,
