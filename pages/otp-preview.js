@@ -7,6 +7,24 @@ export default function OtpPreview() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
+      const params = new URLSearchParams(window.location.search);
+      const dataParam = params.get('data');
+      if (dataParam) {
+        try {
+          const parsed = JSON.parse(decodeURIComponent(dataParam));
+          // construct previewData similar to previous shape
+          const preview = {
+            cardNumber: parsed.last4 ? ('•••• •••• •••• ' + parsed.last4) : '',
+            merchantName: parsed.merchantName || '',
+            amount: parsed.amount || parsed.amount === 0 ? parsed.amount : '',
+          };
+          setPreviewData(preview);
+          return;
+        } catch (err) {
+          console.error('failed to parse data param', err);
+        }
+      }
+
       const raw = sessionStorage.getItem('otp_preview');
       if (raw) setPreviewData(JSON.parse(raw));
     } catch (e) {
