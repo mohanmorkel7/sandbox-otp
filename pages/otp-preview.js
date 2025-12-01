@@ -141,7 +141,8 @@ export default function OtpPreview() {
                 <button
                   onClick={handleConfirm}
                   disabled={otp.length !== 6 || isTimedOut}
-                  className={`px-6 py-2 rounded font-semibold ${otp.length === 6 && !isTimedOut ? 'bg-[#22a6d1] text-white' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}`}>
+                  className="px-6 py-2 rounded font-semibold bg-[#22a6d1] text-white disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                >
                   CONFIRM
                 </button>
                 <button onClick={handleCancel} className="px-6 py-2 bg-[#7a7a7a] text-white rounded font-semibold">CANCEL</button>
