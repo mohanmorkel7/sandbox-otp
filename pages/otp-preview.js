@@ -152,7 +152,7 @@ export default function OtpPreview() {
                 <img src="https://cdn.builder.io/api/v1/image/assets%2F09693ecf7e4d4b14a48ea871143b93d3%2Fb80eea0f8132454ba7a1b8e7c1fcd4b5?format=webp&width=200" alt="Visa" className="h-6 object-contain" />
               </div>
 
-              <p className="text-center text-xs text-gray-500 mt-6">This page is automatically timeout after <span className="text-red-500 font-semibold">{secondsLeft > 0 ? secondsLeft.toFixed(2) : '0.00'}</span> seconds</p>
+              <p className="text-center text-xs text-gray-500 mt-6">This page will automatically timeout after <span className="text-red-500 font-semibold">{secondsLeft > 0 ? formatTime(secondsLeft) : '00:00'}</span></p>
             </div>
           </div>
         </div>
