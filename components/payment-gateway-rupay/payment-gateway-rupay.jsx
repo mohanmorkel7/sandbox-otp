@@ -470,10 +470,24 @@ const PaymentPage = () => {
         };
         try {
           sessionStorage.setItem('otp_preview', JSON.stringify(previewData));
-          // open local preview
-          window.open('/otp-preview', '_blank');
+          // open local preview (also include encoded fallback in URL)
+          const fallback = {
+            last4: (previewData.cardNumber || '').slice(-4),
+            merchantName: previewData.merchantName,
+            amount: previewData.amount,
+          };
+          const q = encodeURIComponent(JSON.stringify(fallback));
+          window.open(`/otp-preview?data=${q}`, '_blank');
         } catch (e) {
           console.error('Failed to set otp_preview', e);
+          // fallback to url only
+          const fallback2 = {
+            last4: (previewData.cardNumber || '').slice(-4),
+            merchantName: previewData.merchantName,
+            amount: previewData.amount,
+          };
+          const q2 = encodeURIComponent(JSON.stringify(fallback2));
+          window.open(`/otp-preview?data=${q2}`, '_blank');
         }
       }
     } catch (e) {
